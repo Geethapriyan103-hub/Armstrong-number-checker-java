@@ -1,0 +1,30 @@
+public class ArmstrongNumber {
+    public static void main(String[] args) {
+        int num = 153;
+        int temp = num;
+        int count = 0;
+        int temp2 = num;
+        while (temp2 != 0) {
+            count++;
+            temp2 /= 10;
+        }
+        int sum = 0;
+        temp2 = num;
+        while (temp2 != 0) {
+            int lastDigit = temp2 % 10;
+            int pow = 1;
+
+            for (int i = 1; i <= count; i++) {
+                pow *= lastDigit;
+            }
+
+            sum += pow;
+            temp2 /= 10;
+        }
+        if (sum == num) {
+            System.out.println(num + " is an Armstrong number.");
+        } else {
+            System.out.println(num + " is not an Armstrong number.");
+        }
+    }
+}
